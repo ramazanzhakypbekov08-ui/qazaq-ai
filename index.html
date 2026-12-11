@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Qazaq AI — Тіл. Білім. Мүмкіндік.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop decorative side info -->
+    <aside class="desktop-sidebar">
+      <div class="sidebar-brand">
+        <div class="ornament-badge">
+          <svg viewBox="0 0 64 64" class="ornament-svg" aria-hidden="true">
+            <path d="M32 6 C38 14, 38 22, 32 28 C26 22, 26 14, 32 6 Z M32 58 C38 50, 38 42, 32 36 C26 42, 26 50, 32 58 Z M6 32 C14 26, 22 26, 28 32 C22 38, 14 38, 6 32 Z M58 32 C50 26, 42 26, 36 32 C42 38, 50 38, 58 32 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="32" cy="32" r="4" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Qazaq AI</h1>
+          <p>Тіл. Білім. Мүмкіндік.</p>
+        </div>
+      </div>
+      <p class="sidebar-desc">
+        Қазақ тілі, тарихы, әдебиеті және мәдениетіне арналған интеллектуалды білім платформасы.
+      </p>
+      <div class="sidebar-quick-links">
+        <button class="side-nav-btn active" data-nav="home">🏠 Басты бет</button>
+        <button class="side-nav-btn" data-nav="library">📖 Библиотека</button>
+        <button class="side-nav-btn" data-nav="chat">✨ AI көмекші</button>
+        <button class="side-nav-btn" data-nav="translator">🌐 Аудармашы</button>
+        <button class="side-nav-btn" data-nav="quiz">🎓 Тест тапсырмасы</button>
+        <button class="side-nav-btn" data-nav="favorites">⭐ Сүйікті</button>
+        <button class="side-nav-btn" data-nav="profile">👤 Профиль</button>
+      </div>
+      <div class="sidebar-tip">
+        <strong>Кеңес:</strong> Профиль → Параметрлер бөлімінен өз <code>Gemini API</code> кілтіңізді қосып, толыққанды AI-ды іске қоса аласыз.
+      </div>
+    </aside>
+
+    <!-- Mobile-first App Viewport -->
+    <main class="phone-frame" id="app">
+      <!-- 1. SPLASH SCREEN -->
+      <section class="screen splash-screen active" id="screen-splash">
+        <img src="assets/splash-yurt.jpg" alt="Қазақ даласы мен киіз үй" class="splash-bg" />
+        <div class="splash-overlay"></div>
+        <div class="splash-ornament-top"></div>
+        <div class="splash-content">
+          <div class="splash-logo">
+            <svg viewBox="0 0 64 64" class="ornament-svg large" aria-hidden="true">
+              <path d="M32 6 C39 14, 39 23, 32 29 C25 23, 25 14, 32 6 Z M32 58 C39 50, 39 41, 32 35 C25 41, 25 50, 32 58 Z M6 32 C14 25, 23 25, 29 32 C23 39, 14 39, 6 32 Z M58 32 C50 25, 41 25, 35 32 C41 39, 50 39, 58 32 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M14 14 C21 15, 25 19, 27 27 C19 25, 15 21, 14 14 Z M50 14 C43 15, 39 19, 37 27 C45 25, 49 21, 50 14 Z M14 50 C21 49, 25 45, 27 37 C19 39, 15 43, 14 50 Z M50 50 C43 49, 39 45, 37 37 C45 39, 49 43, 50 50 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <h1 class="splash-title">Qazaq AI</h1>
+          <p class="splash-subtitle">Тіл. Білім. Мүмкіндік.</p>
+        </div>
+        <div class="splash-footer">
+          <button class="splash-start-btn" id="btn-start-app">Бастау →</button>
+          <div class="splash-pill"></div>
+        </div>
+      </section>
+
+      <!-- 2. HOME SCREEN -->
+      <section class="screen" id="screen-home">
+        <header class="app-header">
+          <div class="brand-row">
+            <div class="brand-icon">
+              <svg viewBox="0 0 64 64" class="ornament-svg" aria-hidden="true">
+                <path d="M32 6 C38 14, 38 22, 32 28 C26 22, 26 14, 32 6 Z M32 58 C38 50, 38 42, 32 36 C26 42, 26 50, 32 58 Z M6 32 C14 26, 22 26, 28 32 C22 38, 14 38, 6 32 Z M58 32 C50 26, 42 26, 36 32 C42 38, 50 38, 58 32 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="brand-name">Qazaq AI</span>
+          </div>
+          <button class="icon-btn" id="btn-notifications" aria-label="Хабарландырулар">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-dot"></span>
+          </button>
+        </header>
+
+        <div class="scroll-content">
+          <div class="hero-banner">
+            <img src="assets/astana-banner.jpg" alt="Астана Бәйтерек" class="hero-banner-img" />
+            <div class="hero-banner-overlay"></div>
+            <div class="hero-greeting">
+              <h2 id="home-greeting">Сәлем, Бекзат! 👋</h2>
+              <p>Бүгін не білгің келеді?</p>
+            </div>
+          </div>
+
+          <form class="search-bar" id="home-search-form">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="home-search-input" placeholder="Сұрағыңызды жазыңыз..." autocomplete="off" />
+            <button type="button" class="mic-btn" id="btn-voice-hint" title="AI-ға сұрақ қою">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+              </svg>
+            </button>
+          </form>
+
+          <div class="category-grid">
+            <button class="cat-card" data-action="lesson" data-id="kazakh-lang">
+              <div class="cat-icon">📖</div>
+              <h3>Қазақ тілі</h3>
+              <p>Грамматика, ережелер</p>
+            </button>
+            <button class="cat-card" data-action="lesson" data-id="kazakh-history">
+              <div class="cat-icon">🏛️</div>
+              <h3>Қазақ тарихы</h3>
+              <p>Тарихи деректер</p>
+            </button>
+            <button class="cat-card" data-action="lesson" data-id="literature">
+              <div class="cat-icon">📜</div>
+              <h3>Әдебиет</h3>
+              <p>Шығармалар мен мазмұны</p>
+            </button>
+            <button class="cat-card" data-action="nav" data-target="translator">
+              <div class="cat-icon">文A</div>
+              <h3>Аудармашы</h3>
+              <p>Қазақша ↔ Орысша ↔ English</p>
+            </button>
+            <button class="cat-card" data-action="nav" data-target="quiz">
+              <div class="cat-icon">🎓</div>
+              <h3>Білім</h3>
+              <p>Тесттер мен тапсырмалар</p>
+            </button>
+            <button class="cat-card highlight" data-action="nav" data-target="chat">
+              <div class="cat-icon">★</div>
+              <h3>AI көмекші</h3>
+              <p>Кез келген сұраққа жауап</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. AI CHAT SCREEN -->
+      <section class="screen" id="screen-chat">
+        <header class="sub-header">
+          <button class="icon-btn back-btn" data-back="home" aria-label="Артқа">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <h2 class="sub-title">AI көмекші</h2>
+          <div class="mini-green-badge">
+            <svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">
+              <path d="M32 8 C38 16, 38 24, 32 30 C26 24, 26 16, 32 8 Z M32 56 C38 48, 38 40, 32 34 C26 40, 26 48, 32 56 Z M8 32 C16 26, 24 26, 30 32 C24 38, 16 38, 8 32 Z M56 32 C48 26, 40 26, 34 32 C40 38, 48 38, 56 32 Z" fill="none" stroke="#fff" stroke-width="3"/>
+            </svg>
+          </div>
+        </header>
+
+        <div class="chat-messages" id="chat-messages"></div>
+
+        <div class="chat-suggestions" id="chat-suggestions">
+          <button class="chip" data-prompt="Қазақ тарихы туралы айтшы">Қазақ тарихы</button>
+          <button class="chip" data-prompt="Қазақ тілінде неше септік бар?">Септіктер</button>
+          <button class="chip" data-prompt="Абай Құнанбаев туралы қысқаша">Абай Құнанбаев</button>
+        </div>
+
+        <form class="chat-input-bar" id="chat-form">
+          <button type="button" class="attach-btn" id="btn-clear-chat" title="Чатты тазалау">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+            </svg>
+          </button>
+          <input type="text" id="chat-input" placeholder="Жазу..." autocomplete="off" />
+          <button type="submit" class="send-btn" aria-label="Жіберу">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- 4. LIBRARY SCREEN -->
+      <section class="screen" id="screen-library">
+        <header class="sub-header">
+          <span style="width:36px"></span>
+          <h2 class="sub-title">Білім бөлімдері</h2>
+          <button class="icon-btn" id="btn-lib-search-toggle" aria-label="Іздеу">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </header>
+
+        <div class="lib-search-wrap hidden" id="lib-search-wrap">
+          <input type="text" id="lib-search-input" placeholder="Бөлімді іздеу..." />
+        </div>
+
+        <div class="scroll-content">
+          <div class="library-list" id="library-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. LESSON DETAIL SCREEN -->
+      <section class="screen" id="screen-lesson">
+        <header class="sub-header">
+          <button class="icon-btn back-btn" data-back="library" aria-label="Артқа">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <h2 class="sub-title" id="lesson-header-title">Қазақ тілі</h2>
+          <button class="icon-btn" id="btn-bookmark-lesson" aria-label="Сүйіктіге қосу">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="scroll-content">
+          <div class="lesson-hero">
+            <img id="lesson-img" src="assets/open-book.jpg" alt="Сабақ суреті" />
+          </div>
+          <div class="lesson-body">
+            <h3 id="lesson-title">Қазақ тілінің қазақ қоғамындағы маңызы</h3>
+            <p id="lesson-summary"></p>
+            <div id="lesson-full-text" class="lesson-full-text hidden"></div>
+            <button class="primary-btn" id="btn-read-more">Толығырақ оқу →</button>
+
+            <div class="quiz-promo-card" id="btn-open-lesson-quiz">
+              <div class="quiz-promo-icon">📝</div>
+              <div class="quiz-promo-text">
+                <strong>Тест тапсырмасы</strong>
+                <span>Білімді тексеріңіз!</span>
+              </div>
+              <span class="chevron">›</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FAVORITES SCREEN -->
+      <section class="screen" id="screen-favorites">
+        <header class="sub-header">
+          <span style="width:36px"></span>
+          <h2 class="sub-title">Сүйікті</h2>
+          <span style="width:36px"></span>
+        </header>
+        <div class="scroll-content">
+          <div class="library-list" id="favorites-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. TRANSLATOR SCREEN -->
+      <section class="screen" id="screen-translator">
+        <header class="sub-header">
+          <button class="icon-btn back-btn" data-back="home" aria-label="Артқа">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <h2 class="sub-title">Аудармашы</h2>
+          <span style="width:36px"></span>
+        </header>
+
+        <div class="scroll-content">
+          <div class="translator-box">
+            <div class="lang-row">
+              <select id="trans-from">
+                <option value="kk">Қазақша</option>
+                <option value="ru">Орысша</option>
+                <option value="en">English</option>
+              </select>
+              <button type="button" class="swap-btn" id="btn-swap-lang" title="Ауыстыру">⇄</button>
+              <select id="trans-to">
+                <option value="en">English</option>
+                <option value="ru">Орысша</option>
+                <option value="kk">Қазақша</option>
+              </select>
+            </div>
+            <textarea id="trans-input" rows="4" placeholder="Аударылатын мәтінді жазыңыз... (мыс: Сәлем, Бекзат! Бүгін ауа райы тамаша)"></textarea>
+            <button class="primary-btn" id="btn-translate">Аудару</button>
+            <div class="trans-result-card" id="trans-result">
+              Аударма нәтижесі осында шығады...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. QUIZ SCREEN -->
+      <section class="screen" id="screen-quiz">
+        <header class="sub-header">
+          <button class="icon-btn back-btn" data-back="home" aria-label="Артқа">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <h2 class="sub-title">Тест тапсырмасы</h2>
+          <span id="quiz-progress-badge" class="quiz-badge">1/5</span>
+        </header>
+        <div class="scroll-content">
+          <div id="quiz-container" class="quiz-container"></div>
+        </div>
+      </section>
+
+      <!-- 9. PROFILE SCREEN -->
+      <section class="screen" id="screen-profile">
+        <header class="sub-header">
+          <span style="width:36px"></span>
+          <h2 class="sub-title">Профиль</h2>
+          <button class="icon-btn" id="btn-open-settings" aria-label="Параметрлер">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.02 1.43 1.09H21a2 2 0 0 1 0 4h-.09c-.64.07-1.17.49-1.51 1z"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="scroll-content">
+          <div class="profile-card">
+            <div class="avatar-circle">Б</div>
+            <div>
+              <h3 id="profile-name">Бекзат Қайратқызы</h3>
+              <p>bekzat@gmail.com</p>
+            </div>
+          </div>
+
+          <button class="premium-banner" id="btn-premium-modal">
+            <div class="premium-crown">👑</div>
+            <div class="premium-text">
+              <strong>Qazaq AI Premium</strong>
+              <span>Көбірек мүмкіндік алыңыз</span>
+            </div>
+            <span class="chevron">›</span>
+          </button>
+
+          <div class="settings-list">
+            <button class="setting-item" id="btn-edit-name">
+              <span>🌐 Тіл таңдау</span>
+              <span class="setting-val">Қазақша ›</span>
+            </button>
+            <button class="setting-item" data-nav="chat">
+              <span>👤 Жеке сұрақтарым</span>
+              <span class="chevron">›</span>
+            </button>
+            <button class="setting-item" data-nav="quiz">
+              <span>🕒 Тест нәтижелері</span>
+              <span class="chevron">›</span>
+            </button>
+            <button class="setting-item" id="btn-api-settings">
+              <span>⚙️ Параметрлер (AI API)</span>
+              <span class="chevron">›</span>
+            </button>
+            <button class="setting-item" id="btn-support">
+              <span>❓ Қолдау көрсету</span>
+              <span class="chevron">›</span>
+            </button>
+          </div>
+
+          <button class="logout-btn" id="btn-logout">Шығу</button>
+        </div>
+      </section>
+
+      <!-- BOTTOM NAVIGATION -->
+      <nav class="bottom-nav hidden" id="bottom-nav">
+        <button class="nav-item active" data-nav="home">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Басты бет</span>
+        </button>
+        <button class="nav-item" data-nav="library">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Библиотека</span>
+        </button>
+        <button class="nav-item" data-nav="favorites">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Сүйікті</span>
+        </button>
+        <button class="nav-item" data-nav="profile">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Профиль</span>
+        </button>
+      </nav>
+
+      <!-- MODAL OVERLAY -->
+      <div class="modal-backdrop hidden" id="modal-backdrop">
+        <div class="modal-card" id="modal-card">
+          <div class="modal-header">
+            <h3 id="modal-title">Ақпарат</h3>
+            <button class="icon-btn" id="btn-close-modal">✕</button>
+          </div>
+          <div class="modal-body" id="modal-body"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
