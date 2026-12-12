@@ -214,6 +214,20 @@
               <p>Кез келген сұраққа жауап</p>
             </button>
           </div>
+
+          <!-- Daily Streak & Word/Fact of the Day -->
+          <div class="daily-streak-bar" id="daily-streak-bar">
+            <div class="streak-left">
+              <span class="streak-fire">🔥</span>
+              <div>
+                <strong id="streak-count-text">5 күн қатарынан</strong>
+                <span>Күнделікті оқу сериясы</span>
+              </div>
+            </div>
+            <button class="streak-btn" id="btn-claim-streak">Белгілеу</button>
+          </div>
+
+          <div class="daily-insight-card" id="daily-insight-card"></div>
         </div>
       </section>
 
@@ -232,6 +246,11 @@
             </svg>
           </div>
         </header>
+
+        <div class="chat-limit-bar" id="chat-limit-bar">
+          <span id="chat-limit-text">Тегін сұрақтар: 5 / 5 қалды</span>
+          <button type="button" class="limit-upgrade-btn" id="btn-chat-upgrade">Premium 👑</button>
+        </div>
 
         <div class="chat-messages" id="chat-messages"></div>
 

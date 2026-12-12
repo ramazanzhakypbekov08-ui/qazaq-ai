@@ -1280,3 +1280,194 @@ body {
   padding: 2px 8px;
   border-radius: 999px;
 }
+
+/* Daily Streak & Word/Fact of the Day */
+.daily-streak-bar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #254137, #325548);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.streak-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.streak-fire {
+  font-size: 24px;
+}
+
+.streak-left strong {
+  display: block;
+  font-size: 14px;
+  color: #F4DFAF;
+}
+
+.streak-left span {
+  font-size: 11.5px;
+  color: #D7E0DC;
+}
+
+.streak-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.streak-btn.done {
+  background: #DFC79F;
+  color: #1F2421;
+}
+
+.daily-insight-card {
+  margin-top: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.insight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.insight-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #8C6830;
+  background: #F6EFE2;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.insight-next-btn {
+  border: none;
+  background: transparent;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.daily-insight-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.daily-insight-card p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3C423E;
+  margin-bottom: 6px;
+}
+
+.insight-example {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Chat Free Limit Bar */
+.chat-limit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px;
+  background: #EFE8DB;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.limit-upgrade-btn {
+  border: none;
+  background: var(--green-dark);
+  color: #F4DFAF;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Premium & Kaspi Pay Showcase */
+.plan-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.plan-box {
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--bg-card-soft);
+}
+
+.plan-box.premium {
+  border-color: var(--gold);
+  background: #254137;
+  color: #FFFFFF;
+}
+
+.plan-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.plan-box.premium .plan-box-head strong {
+  color: #F4DFAF;
+}
+
+.plan-price {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.plan-box ul {
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.kaspi-btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 999px;
+  border: none;
+  background: #F14635;
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kaspi-btn:hover {
+  background: #D93828;
+}

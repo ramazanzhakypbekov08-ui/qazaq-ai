@@ -16,6 +16,12 @@ const state = {
   quizIndex: 0,
   quizScore: 0,
   quizAnswered: false,
+  streakCount: Number(localStorage.getItem('qazaq_streak_count') || '5'),
+  streakLastDate: localStorage.getItem('qazaq_streak_date') || '',
+  insightOffset: 0,
+  isPremium: localStorage.getItem('qazaq_is_premium') === 'true',
+  aiQuotaDate: localStorage.getItem('qazaq_ai_quota_date') || '',
+  aiQuotaUsed: Number(localStorage.getItem('qazaq_ai_quota_used') || '0'),
   pendingReg: null,
   generatedOtp: null,
   messages: [
@@ -459,6 +465,24 @@ function renderChat() {
 }
 
 async function sendUserMessage(text) {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.aiQuotaDate !== today) {
+    state.aiQuotaDate = today;
+    state.aiQuotaUsed = 0;
+  }
+
+  if (!state.isPremium && state.aiQuotaUsed >= 5) {
+    openPremiumModal();
+    return;
+  }
+
+  if (!state.isPremium) {
+    state.aiQuotaUsed++;
+    localStorage.setItem('qazaq_ai_quota_date', state.aiQuotaDate);
+    localStorage.setItem('qazaq_ai_quota_used', String(state.aiQuotaUsed));
+    updateChatLimitBar();
+  }
+
   state.messages.push({ sender: 'user', text });
   renderChat();
 
@@ -699,17 +723,108 @@ document.getElementById('btn-notifications').addEventListener('click', () => {
   );
 });
 
-document.getElementById('btn-premium-modal').addEventListener('click', () => {
+function openPremiumModal() {
   openModal(
     'Qazaq AI Premium 👑',
-    `<ul style="padding-left:18px; margin-bottom:14px;">
-      <li>Шексіз AI көмекші сұрақтары</li>
-      <li>Толық мәтіндік аудармашы</li>
-      <li>Барлық пәндер бойынша кеңейтілген тесттер</li>
-    </ul>
-    <button class="primary-btn" onclick="document.getElementById('modal-backdrop').classList.add('hidden')">Түсінікті</button>`
+    `<div class="plan-cards">
+      <div class="plan-box">
+        <div class="plan-box-head">
+          <strong>Тегін тариф</strong>
+          <span class="plan-price">0 ₸ / ай</span>
+        </div>
+        <ul>
+          <li>Негізгі сабақтар мен библиотека</li>
+          <li>Күніне 5 AI сұрақ</li>
+          <li>Пәндер бойынша тесттер</li>
+        </ul>
+      </div>
+      <div class="plan-box premium">
+        <div class="plan-box-head">
+          <strong>Qazaq AI Premium 👑</strong>
+          <span class="plan-price">1 990 ₸ / ай</span>
+        </div>
+        <ul>
+          <li>Шексіз AI көмекші</li>
+          <li>Эссе және мәтін тексеру</li>
+          <li>Толық ҰБТ нұсқалары мен талдау</li>
+        </ul>
+      </div>
+    </div>
+    <button class="kaspi-btn" id="btn-kaspi-pay-demo">Kaspi Pay арқылы төлеу (Демо)</button>`
   );
+
+  document.getElementById('btn-kaspi-pay-demo').addEventListener('click', () => {
+    state.isPremium = true;
+    localStorage.setItem('qazaq_is_premium', 'true');
+    updateChatLimitBar();
+    openModal(
+      'Kaspi Pay (Демо) ✅',
+      `<p style="margin-bottom:12px;">Төлем сәтті өтті (демо-көрсетілім)! Сізде <strong>Qazaq AI Premium</strong> белсендірілді — енді AI сұрақтар шексіз.</p>
+      <button class="primary-btn" onclick="document.getElementById('modal-backdrop').classList.add('hidden')">Тамаша!</button>`
+    );
+  });
+}
+
+document.getElementById('btn-premium-modal').addEventListener('click', openPremiumModal);
+document.getElementById('btn-chat-upgrade').addEventListener('click', openPremiumModal);
+
+// Daily Streak & Word/Fact of the Day
+function renderDailyFeatures() {
+  const today = new Date().toISOString().slice(0, 10);
+  const claimedToday = state.streakLastDate === today;
+
+  document.getElementById('streak-count-text').textContent = `${state.streakCount} күн қатарынан`;
+  const streakBtn = document.getElementById('btn-claim-streak');
+  streakBtn.textContent = claimedToday ? 'Бүгін белгіленді ✓' : 'Белгілеу';
+  streakBtn.classList.toggle('done', claimedToday);
+
+  const dayNum = Math.floor(Date.now() / 86400000);
+  const idx = (dayNum + state.insightOffset) % DAILY_INSIGHTS.length;
+  const item = DAILY_INSIGHTS[idx];
+
+  document.getElementById('daily-insight-card').innerHTML = `
+    <div class="insight-header">
+      <span class="insight-badge">${item.icon} ${item.type}</span>
+      <button type="button" class="insight-next-btn" id="btn-next-insight">Келесі →</button>
+    </div>
+    <h4>${item.title}</h4>
+    <p>${item.meaning}</p>
+    <div class="insight-example">${item.example}</div>
+  `;
+
+  document.getElementById('btn-next-insight').addEventListener('click', () => {
+    state.insightOffset++;
+    renderDailyFeatures();
+  });
+}
+
+document.getElementById('btn-claim-streak').addEventListener('click', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.streakLastDate === today) return;
+  state.streakCount++;
+  state.streakLastDate = today;
+  localStorage.setItem('qazaq_streak_count', String(state.streakCount));
+  localStorage.setItem('qazaq_streak_date', today);
+  renderDailyFeatures();
 });
+
+function updateChatLimitBar() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.aiQuotaDate !== today) {
+    state.aiQuotaDate = today;
+    state.aiQuotaUsed = 0;
+  }
+  const textEl = document.getElementById('chat-limit-text');
+  const upgradeBtn = document.getElementById('btn-chat-upgrade');
+  if (state.isPremium) {
+    textEl.textContent = 'Qazaq AI Premium: Шексіз сұрақтар 👑';
+    upgradeBtn.classList.add('hidden');
+  } else {
+    const left = Math.max(0, 5 - state.aiQuotaUsed);
+    textEl.textContent = `Тегін сұрақтар: ${left} / 5 қалды`;
+    upgradeBtn.classList.remove('hidden');
+  }
+}
 
 function openSettingsModal() {
   openModal(
@@ -766,5 +881,7 @@ function escapeHtml(str) {
 
 // Init
 updateUserDisplay();
+renderDailyFeatures();
+updateChatLimitBar();
 renderLibrary();
 renderChat();
