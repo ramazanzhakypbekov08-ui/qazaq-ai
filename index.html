@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -38,7 +39,7 @@
         <button class="side-nav-btn" data-nav="profile">👤 Профиль</button>
       </div>
       <div class="sidebar-tip">
-        <strong>Кеңес:</strong> Профиль → Параметрлер бөлімінен өз <code>Gemini API</code> кілтіңізді қосып, толыққанды AI-ды іске қоса аласыз.
+        <strong>Кеңес:</strong> Профиль → Параметрлер бөлімінен <code>Gemini API</code> және <code>EmailJS</code> кілттерін қосып, толыққанды AI мен Gmail-ға код жіберуді іске қоса аласыз.
       </div>
     </aside>
 
@@ -48,7 +49,6 @@
       <section class="screen splash-screen active" id="screen-splash">
         <img src="assets/splash-yurt.jpg" alt="Қазақ даласы мен киіз үй" class="splash-bg" />
         <div class="splash-overlay"></div>
-        <div class="splash-ornament-top"></div>
         <div class="splash-content">
           <div class="splash-logo">
             <svg viewBox="0 0 64 64" class="ornament-svg large" aria-hidden="true">
@@ -62,7 +62,77 @@
         </div>
         <div class="splash-footer">
           <button class="splash-start-btn" id="btn-start-app">Бастау →</button>
+          <button class="splash-login-link" id="btn-splash-auth">Тіркелу / Кіру</button>
           <div class="splash-pill"></div>
+        </div>
+      </section>
+
+      <!-- 1.5 AUTH SCREEN (REGISTER / LOGIN + GMAIL OTP) -->
+      <section class="screen" id="screen-auth">
+        <header class="sub-header">
+          <button class="icon-btn back-btn" data-back="splash" aria-label="Артқа">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <h2 class="sub-title">Аккаунт</h2>
+          <span style="width:36px"></span>
+        </header>
+
+        <div class="scroll-content">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-register">Тіркелу</button>
+            <button class="auth-tab" id="tab-login">Кіру</button>
+          </div>
+
+          <!-- Register Form -->
+          <div id="auth-register-box" class="auth-card">
+            <div id="reg-step-1">
+              <h3>Жаңа аккаунт ашу</h3>
+              <p class="auth-sub">Gmail поштаңызға растау коды жіберіледі.</p>
+
+              <label class="field-label">Аты-жөніңіз</label>
+              <input type="text" id="reg-name" class="auth-input" placeholder="Мысалы: Арман Серікұлы" />
+
+              <label class="field-label">Gmail поштаңыз</label>
+              <input type="email" id="reg-email" class="auth-input" placeholder="example@gmail.com" />
+
+              <label class="field-label">Құпия сөз</label>
+              <input type="password" id="reg-pass" class="auth-input" placeholder="Кемінде 6 таңба" />
+
+              <p id="reg-error" class="auth-error hidden"></p>
+              <button class="primary-btn" id="btn-send-otp">Gmail-ға код жіберу →</button>
+            </div>
+
+            <div id="reg-step-2" class="hidden">
+              <h3>Поштаны растау ✉️</h3>
+              <p class="auth-sub" id="otp-sent-desc">Код поштаңызға жіберілді.</p>
+              <div id="demo-otp-banner" class="demo-otp-banner hidden"></div>
+
+              <label class="field-label">6 таңбалы кодты енгізіңіз</label>
+              <input type="text" id="reg-otp-input" class="auth-input otp-input" maxlength="6" placeholder="000000" inputmode="numeric" />
+
+              <p id="otp-error" class="auth-error hidden"></p>
+              <button class="primary-btn" id="btn-verify-otp">Растау және тіркелу</button>
+              <button class="text-link-btn" id="btn-resend-otp">Кодты қайта жіберу</button>
+              <button class="text-link-btn" id="btn-back-reg">← Деректерді өзгерту</button>
+            </div>
+          </div>
+
+          <!-- Login Form -->
+          <div id="auth-login-box" class="auth-card hidden">
+            <h3>Қайта оралуыңызбен! 👋</h3>
+            <p class="auth-sub">Тіркелген Gmail поштаңызбен кіріңіз.</p>
+
+            <label class="field-label">Gmail поштаңыз</label>
+            <input type="email" id="login-email" class="auth-input" placeholder="example@gmail.com" />
+
+            <label class="field-label">Құпия сөз</label>
+            <input type="password" id="login-pass" class="auth-input" placeholder="Құпия сөзіңіз" />
+
+            <p id="login-error" class="auth-error hidden"></p>
+            <button class="primary-btn" id="btn-login-submit">Кіру</button>
+          </div>
         </div>
       </section>
 
@@ -113,17 +183,17 @@
           </form>
 
           <div class="category-grid">
-            <button class="cat-card" data-action="lesson" data-id="kazakh-lang">
+            <button class="cat-card" data-action="library-cat" data-cat="kazakh-lang">
               <div class="cat-icon">📖</div>
               <h3>Қазақ тілі</h3>
               <p>Грамматика, ережелер</p>
             </button>
-            <button class="cat-card" data-action="lesson" data-id="kazakh-history">
+            <button class="cat-card" data-action="library-cat" data-cat="kazakh-history">
               <div class="cat-icon">🏛️</div>
               <h3>Қазақ тарихы</h3>
               <p>Тарихи деректер</p>
             </button>
-            <button class="cat-card" data-action="lesson" data-id="literature">
+            <button class="cat-card" data-action="library-cat" data-cat="literature">
               <div class="cat-icon">📜</div>
               <h3>Әдебиет</h3>
               <p>Шығармалар мен мазмұны</p>
@@ -136,7 +206,7 @@
             <button class="cat-card" data-action="nav" data-target="quiz">
               <div class="cat-icon">🎓</div>
               <h3>Білім</h3>
-              <p>Тесттер мен тапсырмалар</p>
+              <p>Пәндер бойынша тесттер</p>
             </button>
             <button class="cat-card highlight" data-action="nav" data-target="chat">
               <div class="cat-icon">★</div>
@@ -201,7 +271,15 @@
         </header>
 
         <div class="lib-search-wrap hidden" id="lib-search-wrap">
-          <input type="text" id="lib-search-input" placeholder="Бөлімді іздеу..." />
+          <input type="text" id="lib-search-input" placeholder="Сабақ немесе тақырып іздеу..." />
+        </div>
+
+        <div class="lib-filter-bar" id="lib-filter-bar">
+          <button class="filter-pill active" data-cat="all">Барлығы</button>
+          <button class="filter-pill" data-cat="kazakh-lang">Қазақ тілі</button>
+          <button class="filter-pill" data-cat="kazakh-history">Тарих</button>
+          <button class="filter-pill" data-cat="literature">Әдебиет</button>
+          <button class="filter-pill" data-cat="culture">Мәдениет</button>
         </div>
 
         <div class="scroll-content">
@@ -230,6 +308,10 @@
             <img id="lesson-img" src="assets/open-book.jpg" alt="Сабақ суреті" />
           </div>
           <div class="lesson-body">
+            <div class="lesson-meta-row">
+              <span class="lesson-tag" id="lesson-tag">Қазақ тілі</span>
+              <span class="lesson-read-time" id="lesson-read-time">⏱ 4 мин оқу</span>
+            </div>
             <h3 id="lesson-title">Қазақ тілінің қазақ қоғамындағы маңызы</h3>
             <p id="lesson-summary"></p>
             <div id="lesson-full-text" class="lesson-full-text hidden"></div>
@@ -238,8 +320,8 @@
             <div class="quiz-promo-card" id="btn-open-lesson-quiz">
               <div class="quiz-promo-icon">📝</div>
               <div class="quiz-promo-text">
-                <strong>Тест тапсырмасы</strong>
-                <span>Білімді тексеріңіз!</span>
+                <strong id="lesson-quiz-title">Тест тапсырмасы</strong>
+                <span>Осы пән бойынша білімді тексеріңіз!</span>
               </div>
               <span class="chevron">›</span>
             </div>
@@ -286,7 +368,7 @@
                 <option value="kk">Қазақша</option>
               </select>
             </div>
-            <textarea id="trans-input" rows="4" placeholder="Аударылатын мәтінді жазыңыз... (мыс: Сәлем, Бекзат! Бүгін ауа райы тамаша)"></textarea>
+            <textarea id="trans-input" rows="4" placeholder="Аударылатын мәтінді жазыңыз..."></textarea>
             <button class="primary-btn" id="btn-translate">Аудару</button>
             <div class="trans-result-card" id="trans-result">
               Аударма нәтижесі осында шығады...
@@ -295,19 +377,20 @@
         </div>
       </section>
 
-      <!-- 8. QUIZ SCREEN -->
+      <!-- 8. QUIZ SCREEN (SUBJECT SELECTOR + ACTIVE QUIZ) -->
       <section class="screen" id="screen-quiz">
         <header class="sub-header">
-          <button class="icon-btn back-btn" data-back="home" aria-label="Артқа">
+          <button class="icon-btn back-btn" id="btn-quiz-back" aria-label="Артқа">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
           </button>
-          <h2 class="sub-title">Тест тапсырмасы</h2>
-          <span id="quiz-progress-badge" class="quiz-badge">1/5</span>
+          <h2 class="sub-title" id="quiz-header-title">Тесттер</h2>
+          <span id="quiz-progress-badge" class="quiz-badge hidden">1/5</span>
         </header>
         <div class="scroll-content">
-          <div id="quiz-container" class="quiz-container"></div>
+          <div id="quiz-subject-hub" class="quiz-hub"></div>
+          <div id="quiz-container" class="quiz-container hidden"></div>
         </div>
       </section>
 
@@ -329,7 +412,8 @@
             <div class="avatar-circle">Б</div>
             <div>
               <h3 id="profile-name">Бекзат Қайратқызы</h3>
-              <p>bekzat@gmail.com</p>
+              <p id="profile-email">bekzat@gmail.com</p>
+              <span class="verified-badge hidden" id="profile-verified">✓ Расталған</span>
             </div>
           </div>
 
@@ -356,7 +440,7 @@
               <span class="chevron">›</span>
             </button>
             <button class="setting-item" id="btn-api-settings">
-              <span>⚙️ Параметрлер (AI API)</span>
+              <span>⚙️ Параметрлер (AI & EmailJS)</span>
               <span class="chevron">›</span>
             </button>
             <button class="setting-item" id="btn-support">
@@ -365,7 +449,7 @@
             </button>
           </div>
 
-          <button class="logout-btn" id="btn-logout">Шығу</button>
+          <button class="logout-btn" id="btn-logout">Шығу / Басқа аккаунт</button>
         </div>
       </section>
 
